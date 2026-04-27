@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to right,#4facfe,#00f2fe);
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+h1{
+    margin-bottom:20px;
+    color:#333;
+}
+
+.search-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.search-box input{
+    flex:1;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+}
+
+.search-box button{
+    padding:10px 15px;
+    border:none;
+    background:#007bff;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.weather-icon{
+    font-size:60px;
+    margin:15px 0;
+}
+
+.temp{
+    font-size:42px;
+    font-weight:bold;
+    color:#222;
+}
+
+.city{
+    font-size:26px;
+    margin:10px 0;
+    color:#444;
+}
+
+.desc{
+    font-size:18px;
+    color:#666;
+    margin-bottom:20px;
+}
+
+.details{
+    display:flex;
+    justify-content:space-around;
+    margin-top:20px;
+}
+
+.box{
+    background:#f1f1f1;
+    padding:12px;
+    border-radius:10px;
+    width:45%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Weather App</h1>
+
+    <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Enter city name">
+        <button onclick="getWeather()">Search</button>
+    </div>
+
+    <div class="weather-icon">☀️</div>
+    <div class="temp" id="temp">28°C</div>
+    <div class="city" id="city">London</div>
+    <div class="desc" id="desc">Sunny</div>
+
+    <div class="details">
+        <div class="box">
+            <h3 id="humidity">65%</h3>
+            <p>Humidity</p>
+        </div>
+
+        <div class="box">
+            <h3 id="wind">12 km/h</h3>
+            <p>Wind</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function getWeather(){
+
+    let city = document.getElementById("cityInput").value;
+
+    if(city==""){
+        alert("Please enter city name");
+        return;
+    }
+
+    document.getElementById("city").innerHTML = city;
+
+    // Fake random weather data
+    let temp = Math.floor(Math.random()*15)+20;
+    let humidity = Math.floor(Math.random()*40)+40;
+    let wind = Math.floor(Math.random()*20)+5;
+
+    document.getElementById("temp").innerHTML = temp + "°C";
+    document.getElementById("humidity").innerHTML = humidity + "%";
+    document.getElementById("wind").innerHTML = wind + " km/h";
+
+    let weather = ["Sunny","Cloudy","Rainy","Stormy"];
+    let icons = ["☀️","☁️","🌧️","⛈️"];
+
+    let i = Math.floor(Math.random()*4);
+
+    document.getElementById("desc").innerHTML = weather[i];
+    document.querySelector(".weather-icon").innerHTML = icons[i];
+}
+</script>
+
+</body>
+</html>
